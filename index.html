@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ҚБ-Көмекші: қалыптастырушы бағалау тапсырмалары</title>
+<meta name="claude:search" content="Математика мұғаліміне арналған қазақша құрал: бес мектеп тақырыбы бойынша қалыптастырушы бағалау тапсырмалары, дескрипторлар мен жауап кілті. Мұғалім жаңа нұсқа шығарады, оқушы жауабын енгізіп, кеңес алады және өзін бағдаршаммен бағалайды. Промпттар кітапханасы да бар. Formative assessment helper, math worksheet generator.">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1f6f6b">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ҚБ-Көмекші">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root{
+    --bg:#f6f4ef; --paper:#fffdf9; --ink:#1f2a33; --muted:#5d6a74; --line:#e3ddd2;
+    --accent:#1f6f6b; --accent-soft:#e3f0ee; --warn:#b5651d; --ok:#2e7d4f; --bad:#b23b3b;
+    --l1:#e8eef8; --l2:#eaf4ea; --l3:#fbeee0; --l4:#f3e8f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+  header{background:var(--accent);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  header h1{font-size:20px;margin:0;font-weight:600;letter-spacing:.2px}
+  header .sub{opacity:.85;font-size:13px}
+  nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  nav button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:14px}
+  nav button.active{background:#fff;color:var(--accent);border-color:#fff}
+  #installBtn{display:none;background:#fff;color:var(--accent);border:0;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:600;margin-left:6px;min-height:36px}
+  main{display:grid;grid-template-columns:260px 1fr;gap:22px;padding:22px 28px;max-width:1280px;margin:0 auto}
+  main.full{grid-template-columns:1fr;max-width:980px}
+  aside{position:sticky;top:16px;align-self:start}
+  .topic{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-size:14px;color:var(--ink)}
+  .topic small{display:block;color:var(--muted);font-size:12px}
+  .topic.active{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:16px}
+  h2{font-size:21px;margin:0 0 4px}
+  h3{font-size:16px;margin:16px 0 8px}
+  .meta{color:var(--muted);font-size:13px}
+  ul.crit{margin:6px 0 0;padding-left:20px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:14px}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .btn:hover{filter:brightness(1.07)}
+  input[type=number],input[type=text]{border:1px solid #cfc7b8;border-radius:6px;padding:6px 8px;font-size:14px;background:#fff}
+  .task{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:10px 0;background:#fff}
+  .task .head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+  .badge{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--l1);color:#2b4a7a}
+  .badge.Қолдану{background:var(--l2);color:#2c6a2f}
+  .badge.Талдау{background:var(--l3);color:#8a4b12}
+  .badge.Қатені,.badge.Шығармашылық,.badge.Өмірлік,.badge.Пәнаралық{background:var(--l4);color:#6b2f80}
+  .kind{font-size:12px;color:var(--muted)}
+  .num{font-weight:600;color:var(--accent)}
+  table.desc{border-collapse:collapse;width:100%;margin-top:8px;font-size:13.5px}
+  table.desc th,table.desc td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+  table.desc th{background:#f3efe7;font-weight:600}
+  table.desc td.pts{width:60px;text-align:center}
+  details{margin-top:8px}
+  summary{cursor:pointer;color:var(--accent);font-size:13.5px}
+  .sol{background:var(--accent-soft);border-radius:6px;padding:8px 10px;margin-top:6px;font-size:14px}
+  .incl{margin-left:auto;font-size:13px;color:var(--muted)}
+  .ans{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+  .ans label{font-size:13.5px;display:flex;flex-direction:column;gap:3px}
+  .fb{margin-top:8px;padding:8px 10px;border-radius:6px;font-size:14px;display:none}
+  .fb.ok{display:block;background:#e6f3ea;color:var(--ok)}
+  .fb.bad{display:block;background:#f8e7e5;color:var(--bad)}
+  .score{font-size:18px;font-weight:600}
+  .traffic{display:flex;gap:10px;margin-top:8px}
+  .traffic button{border:2px solid transparent;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:14px}
+  .traffic .g{background:#dff1e4}.traffic .y{background:#fbf0cf}.traffic .r{background:#f8dcdc}
+  .traffic button.sel{border-color:var(--ink)}
+  .prompt{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+  .ph{background:#fff1c9;border-radius:3px;padding:0 2px}
+  .hidden{display:none!important}
+  .note{font-size:13px;color:var(--muted)}
+  #print{display:none}
+  @media (max-width:860px){main{grid-template-columns:1fr}aside{position:static}}
+  @media (max-width:600px){
+    header{padding:12px 16px;gap:10px} header h1{font-size:18px} header .sub{font-size:12px}
+    nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap} nav button{flex:none;padding:8px 12px}
+    main{padding:14px 12px;gap:12px}
+    aside{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px} .topic{flex:none;width:auto;max-width:220px;margin:0}
+    .panel{padding:14px} .task{padding:12px}
+    input[type=text],input[type=number]{font-size:16px;min-height:40px} .btn{min-height:44px}
+    .ans label input{width:100%!important} .ans label{flex:1 1 130px}
+  }
+  @media print{
+    body{background:#fff;font-family:"Times New Roman",serif;font-size:13pt}
+    header,main{display:none!important}
+    #print{display:block}
+    #print .task{border:1px solid #999;page-break-inside:avoid}
+    #print .key{page-break-before:always}
+    .badge{border:1px solid #999;background:none!important;color:#000!important}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>ҚБ-Көмекші</h1>
+    <div class="sub">Математикадан қалыптастырушы бағалау тапсырмалары мен дескрипторлары</div>
+  </div>
+  <nav>
+    <button data-view="teacher" class="active">Мұғалімге: жинақ</button>
+    <button data-view="student">Оқушы режимі</button>
+    <button data-view="prompts">Промпттар кітапханасы</button>
+    <button data-view="about">Жоба туралы</button>
+  </nav>
+  <button id="installBtn" type="button">Телефонға орнату</button>
+</header>
+
+<main>
+  <aside id="topics"></aside>
+  <section>
+    <!-- Мұғалім -->
+    <div id="v-teacher">
+      <div class="panel" id="t-info"></div>
+      <div class="panel">
+        <div class="row">
+          <h3 style="margin:0">Параметрлік тапсырмалар</h3>
+          <span class="note">жауабы автоматты тексеріледі</span>
+          <span style="margin-left:auto" class="row">
+            <label class="note">Нұсқа №</label>
+            <input type="number" id="seed" min="1" max="99999" style="width:90px">
+            <button class="btn ghost" id="newVar">Жаңа нұсқа</button>
+          </span>
+        </div>
+        <div id="t-gen"></div>
+        <h3>Мұғалім тексеретін тапсырмалар</h3>
+        <div id="t-static"></div>
+        <div class="row" id="printRow" style="margin-top:12px">
+          <label class="note"><input type="checkbox" id="withKey" checked> жауап кілтін жеке бетке қосу</label>
+          <button class="btn" id="printBtn" style="margin-left:auto">Жұмыс парағын басып шығару</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Оқушы -->
+    <div id="v-student" class="hidden">
+      <div class="panel" id="s-head"></div>
+      <div id="s-tasks"></div>
+      <div class="panel">
+        <div class="row">
+          <button class="btn" id="checkAll">Жауаптарды тексеру</button>
+          <span class="score" id="s-score"></span>
+        </div>
+        <div id="s-reflect" class="hidden">
+          <h3>Өзіңді бағала</h3>
+          <div class="note">Тақырыпты қаншалықты меңгердің?</div>
+          <div class="traffic">
+            <button class="g" data-t="g">Жасыл: өзім шығара аламын</button>
+            <button class="y" data-t="y">Сары: күмәнім бар</button>
+            <button class="r" data-t="r">Қызыл: көмек керек</button>
+          </div>
+          <div id="s-advice" class="sol" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Промпттар -->
+    <div id="v-prompts" class="hidden">
+      <div class="panel">
+        <h2>Промпттар кітапханасы</h2>
+        <p class="note">Жаңа тапсырма құрастыру, шешімді тексеру және кері байланыс жазу үшін ChatGPT, Gemini, Claude сияқты тілдік модельдерге арналған дайын сұраулар. Сары түспен белгіленген жерлерді өз деректеріңізбен ауыстырыңыз. ЖИ берген әр жауапты мұғалім міндетті түрде тексереді.</p>
+      </div>
+      <div id="p-list"></div>
+    </div>
+
+    <!-- Жоба туралы -->
+    <div id="v-about" class="hidden">
+      <div class="panel">
+        <h2>Жоба туралы</h2>
+        <p>«Жасанды интеллект негіздері» пәні бойынша топтық жоба: <b>«ЖИ көмегімен қалыптастырушы бағалау тапсырмаларын әзірлеу»</b>.</p>
+        <p>Құрал үш бөліктен тұрады:</p>
+        <p><b>1. Тапсырмалар жинағы.</b> Бес тақырып бойынша оқу мақсаты, бағалау критерийлері, дескрипторлары бар тапсырмалар және сабақта қолданатын қалыптастырушы бағалау тәсілі. Ашық тапсырмаларды генеративтік ЖИ көмегімен құрастырып, топ мүшелері қолмен тексерді.</p>
+        <p><b>2. Параметрлік генератор.</b> Әр тақырыпта жауабы бүтін санға шығатындай етіп құрылған генератор жаңа нұсқаларды жасайды. Нұсқа нөмірі бірдей болса, тапсырма да бірдей шығады, сондықтан мұғалім кез келген нұсқаны қайта ашып, жауап кілтін ала алады. Генератордың жауаптары Python-дағы SymPy кітапханасымен әр тақырып бойынша 2000 нұсқада тексерілді.</p>
+        <p><b>3. Промпттар кітапханасы.</b> Мұғалім жинақты өзі толықтыру үшін тілдік модельдерге арналған сұраулар.</p>
+        <p class="note">Құрал интернетсіз жұмыс істейді: index.html файлын браузерде ашу жеткілікті. Оқушының жауаптары ешқайда жіберілмейді.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="print"></div>
+
+<script src="gen.js"></script>
+<script src="bank.js"></script>
+<script>
+(function(){
+  'use strict';
+  const topics = BANK.topics;
+  let cur = topics[0];
+  let seed = 1 + Math.floor(Math.random()*9999);
+  let view = 'teacher';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+  function levelClass(l){ return l.split(' ')[0]; }
+  function descTable(d){
+    const sum = d.reduce((s,x)=>s+x[1],0);
+    return '<table class="desc"><tr><th>Дескриптор: білім алушы</th><th>Балл</th></tr>' +
+      d.map(x=>`<tr><td>${esc(x[0])}</td><td class="pts">${x[1]}</td></tr>`).join('') +
+      `<tr><th style="text-align:right">Барлығы</th><th style="text-align:center">${sum}</th></tr></table>`;
+  }
+  function ansText(a){
+    if (a.choice) return a.choice[a.value];
+    if (a.frac) return GEN.fracStr(a.frac[0], a.frac[1]);
+    return String(a.value).replace('-', '−').replace('.', ',');
+  }
+
+  function renderTopics(){
+    $('#topics').innerHTML = topics.map(t =>
+      `<button class="topic ${t.id===cur.id?'active':''}" data-id="${t.id}">${esc(t.title)}<small>${esc(t.grade)}</small></button>`).join('');
+    document.querySelectorAll('.topic').forEach(b => b.onclick = () => {
+      cur = topics.find(t => t.id === b.dataset.id); render();
+    });
+  }
+
+  function genTasks(){ return GEN.GENERATORS[cur.id](seed); }
+
+  function renderTeacher(){
+    $('#seed').value = seed;
+    $('#t-info').innerHTML =
+      `<h2>${esc(cur.title)}</h2><div class="meta">${esc(cur.grade)}</div>
+       <h3>Оқу мақсаты</h3><div>${esc(cur.objective)}</div>
+       <h3>Бағалау критерийлері</h3><ul class="crit">${cur.criteria.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+       <h3>Қалыптастырушы бағалау тәсілі: ${esc(cur.technique.name)}</h3><div>${esc(cur.technique.how)}</div>`;
+    const g = genTasks();
+    $('#t-gen').innerHTML = g.map((t,i) => taskCard(t, 'g'+i, i+1, true)).join('');
+    $('#t-static').innerHTML = cur.static.map((t,i) => taskCard(t, 's'+i, g.length+i+1, false)).join('');
+  }
+  function taskCard(t, id, n, auto){
+    const answer = auto
+      ? `<b>Жауабы:</b> ${t.answers.map(a=>esc(a.label)+' = '+esc(ansText(a))).join('; ')}<br><b>Шешімі:</b> ${esc(t.solution)}`
+      : `<b>Жауабы мен шешімі:</b> ${esc(t.answer)}`;
+    return `<div class="task">
+      <div class="head"><span class="num">${n}.</span><span class="badge ${levelClass(t.level)}">${esc(t.level)}</span>
+        <span class="kind">${auto?'автоматты тексеріледі':'мұғалім тексереді'}</span>
+        <label class="incl"><input type="checkbox" class="inc" data-id="${id}" checked> параққа қосу</label></div>
+      <div>${esc(t.text)}</div>
+      ${descTable(t.descriptors)}
+      <details><summary>Жауабы мен шешімін көрсету</summary><div class="sol">${answer}</div></details>
+    </div>`;
+  }
+
+  function printSheet(){
+    const g = genTasks();
+    const chosen = [];
+    document.querySelectorAll('.inc').forEach(cb => {
+      if (!cb.checked) return;
+      const id = cb.dataset.id, i = +id.slice(1);
+      chosen.push(id[0]==='g' ? {t:g[i],auto:true} : {t:cur.static[i],auto:false});
+    });
+    let h = `<h2>${esc(cur.title)} — қалыптастырушы бағалау</h2>
+      <p>${esc(cur.grade)}. Нұсқа № ${seed}. Аты-жөні: ______________________ Сыныбы: ______</p>
+      <p><b>Оқу мақсаты:</b> ${esc(cur.objective)}</p>`;
+    chosen.forEach((c,k)=>{ h += `<div class="task"><b>${k+1}.</b> ${esc(c.t.text)}${descTable(c.t.descriptors)}</div>`; });
+    h += `<p>Өзімді бағалаймын: ○ жасыл &nbsp; ○ сары &nbsp; ○ қызыл</p>`;
+    if ($('#withKey').checked){
+      h += `<div class="key"><h2>Жауап кілті (нұсқа № ${seed})</h2>` + chosen.map((c,k)=>
+        `<p><b>${k+1}.</b> ${c.auto ? esc(c.t.answers.map(a=>a.label+' = '+ansText(a)).join('; ')) + '. ' + esc(c.t.solution) : esc(c.t.answer)}</p>`).join('') + '</div>';
+    }
+    $('#print').innerHTML = h;
+    window.print();
+  }
+
+  /* ---- Оқушы режимі ---- */
+  /* Тек «12», «-3», «0,5», «3/4» сияқты жазуларды қабылдаймыз (0x.., 1e2, «12abc» — жоқ) */
+  function parseNum(s){
+    s = String(s).trim().replace(/[−–]/g,'-').replace(/\s/g,'').replace(',', '.');
+    let m = s.match(/^([+-]?\d+)\/([+-]?\d+)$/);
+    if (m){ const q = +m[2]; return q === 0 ? NaN : (+m[1]) / q; }
+    return /^[+-]?\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+  }
+  /* Бүтін жауап — дәл сәйкестік; бөлшек жауап — қарапайым бөлшек не кемінде 2 таңбаға дейін дөңгелектелген ондық бөлшек */
+  function same(v, a){
+    if (!isFinite(v)) return false;
+    if (Math.abs(a - Math.round(a)) < 1e-9) return Math.abs(v - a) < 1e-9;
+    return Math.abs(v - a) <= 0.005 + 1e-9;
+  }
+  function renderStudent(){
+    const g = genTasks();
+    $('#s-head').innerHTML = `<h2>${esc(cur.title)}: өзіңді тексер</h2>
+      <div class="meta">${esc(cur.grade)} · нұсқа № ${seed}</div>
+      <p class="note">Жауапты сан түрінде енгіз. Бөлшекті 3/4 түрінде, ондық бөлшекті үтірмен жазуға болады. Тексергеннен кейін дескрипторлар бойынша өз шешіміңді белгіле.</p>`;
+    $('#s-tasks').innerHTML = g.map((t,i)=>`<div class="panel task" data-i="${i}">
+      <div class="head"><span class="num">${i+1}.</span><span class="badge ${levelClass(t.level)}">${esc(t.level)}</span></div>
+      <div>${esc(t.text)}</div>
+      <div class="ans">${t.answers.map((a,j)=> a.choice
+          ? `<label>${esc(a.label)}<span>${a.choice.map((c,v)=>`<label style="display:inline;margin-right:10px"><input type="radio" name="c${i}_${j}" value="${v}"> ${c}</label>`).join('')}</span></label>`
+          : `<label>${esc(a.label)}<input type="text" data-j="${j}" style="width:130px"></label>`).join('')}</div>
+      <div class="fb"></div>
+      <div class="selfcheck hidden">${t.descriptors.map(d=>`<label style="display:block;font-size:13.5px"><input type="checkbox"> ${esc(d[0])} (${d[1]} балл)</label>`).join('')}</div>
+    </div>`).join('');
+    $('#s-score').textContent = '';
+    $('#s-reflect').classList.add('hidden');
+    $('#s-advice').style.display = 'none';
+  }
+  const saved = {};   // { 'quad:2026': { 'i_j': '12', 'c0_0': '1' } }
+  function keyNow(){ return cur.id + ':' + seed; }
+  function saveInputs(){
+    const box = document.querySelector('#s-tasks'); if (!box || !box.children.length) return;
+    const st = saved[keyNow()] = saved[keyNow()] || {};
+    box.querySelectorAll('input[type=text]').forEach(inp => { st[inp.closest('.task').dataset.i + '_' + inp.dataset.j] = inp.value; });
+    box.querySelectorAll('input[type=radio]:checked').forEach(r => { st[r.name] = r.value; });
+  }
+  function restoreInputs(){
+    const st = saved[keyNow()]; if (!st) return;
+    document.querySelectorAll('#s-tasks input[type=text]').forEach(inp => { const v = st[inp.closest('.task').dataset.i + '_' + inp.dataset.j]; if (v != null) inp.value = v; });
+    document.querySelectorAll('#s-tasks input[type=radio]').forEach(r => { if (st[r.name] === r.value) r.checked = true; });
+  }
+  function checkAll(){
+    const g = genTasks();
+    let ok = 0;
+    g.forEach((t,i)=>{
+      const box = document.querySelector(`#s-tasks .task[data-i="${i}"]`);
+      let all = true;
+      t.answers.forEach((a,j)=>{
+        let v;
+        if (a.choice){ const r = box.querySelector(`input[name="c${i}_${j}"]:checked`); v = r ? +r.value : NaN; }
+        else v = parseNum(box.querySelector(`input[data-j="${j}"]`).value);
+        if (!same(v, a.value)) all = false;
+      });
+      const fb = box.querySelector('.fb');
+      if (all){ ok++; fb.className='fb ok'; fb.innerHTML = 'Дұрыс. ' + esc(t.solution); }
+      else { fb.className='fb bad'; fb.innerHTML = 'Әзірге дұрыс емес. Кеңес: ' + esc(t.hint) + ' Шешіміңді қайта тексеріп, тағы көр.'; }
+      box.querySelector('.selfcheck').classList.remove('hidden');
+    });
+    $('#s-score').textContent = `Дұрыс шыққан тапсырма: ${ok} / ${g.length}`;
+    $('#s-reflect').classList.remove('hidden');
+  }
+  const ADVICE = {
+    g: 'Жарайсың. Келесі қадам: «Мұғалімге: жинақ» бөліміндегі жоғары деңгейлі тапсырманы шығарып көр немесе жаңа нұсқа алып, уақытқа шығар.',
+    y: 'Қай дескриптордың қасына белгі қоя алмағаныңды қара. Сол қадамға арналған кеңесті оқып, жаңа нұсқада тек сол тапсырманы қайта шығар.',
+    r: 'Мұғалімге немесе серіктесіңе қай тапсырмада тоқтағаныңды көрсет. Шешімді оқып, оны жаппай тұрып өз бетіңше қайта жазып шық.'
+  };
+
+  /* ---- Промпттар ---- */
+  function renderPrompts(){
+    $('#p-list').innerHTML = BANK.prompts.map((p,i)=>`<div class="panel">
+      <div class="row"><h3 style="margin:0">${i+1}. ${esc(p.title)}</h3><button class="btn ghost" data-copy="${i}" style="margin-left:auto">Көшіру</button></div>
+      <div class="prompt" style="margin-top:8px">${esc(p.text).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>')}</div></div>`).join('');
+    document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+      const text = BANK.prompts[+b.dataset.copy].text;
+      try { await navigator.clipboard.writeText(text); }
+      catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+      b.textContent = 'Көшірілді'; setTimeout(()=>b.textContent='Көшіру', 1500);
+    });
+  }
+
+  function render(){
+    saveInputs();
+    renderTopics();
+    ['teacher','student','prompts','about'].forEach(v => $('#v-'+v).classList.toggle('hidden', v!==view));
+    $('#topics').classList.toggle('hidden', view==='prompts'||view==='about');
+    document.querySelector('main').classList.toggle('full', view==='prompts'||view==='about');
+    if (view==='teacher') renderTeacher();
+    if (view==='student'){ renderStudent(); restoreInputs(); }
+    if (view==='prompts') renderPrompts();
+  }
+
+  document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); view = b.dataset.view; render();
+  });
+  $('#newVar').onclick = () => { seed = 1 + Math.floor(Math.random()*99999); render(); };
+  $('#seed').onchange = e => { const v = Number(e.target.value); if (Number.isInteger(v) && v >= 1 && v <= 99999){ seed = v; } render(); };
+  $('#printBtn').onclick = printSheet;
+  $('#checkAll').onclick = checkAll;
+  document.querySelectorAll('.traffic button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.traffic button').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel'); const a = $('#s-advice'); a.style.display='block'; a.textContent = ADVICE[b.dataset.t];
+  });
+
+  if (location.hash === '#oqushy'){
+    view = 'student';
+    document.querySelectorAll('nav button').forEach(b => { b.classList.toggle('active', b.dataset.view === 'student'); if (b.dataset.view === 'teacher' || b.dataset.view === 'prompts') b.style.display = 'none'; });
+  }
+  // Басып шығару тек claude.ai ішінде (iframe) жұмыс істемейді
+  let framed = true; try { framed = window.self !== window.top; } catch(e){}
+  if (framed) { $('#printRow').innerHTML = '<span class="note">Жұмыс парағын басып шығару компьютердегі нұсқада (ҚБ-Көмекші.exe немесе index.html) қолжетімді.</span>'; }
+  // PWA: офлайн жұмыс және орнату батырмасы
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !framed){
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBtn').style.display = 'inline-block'; });
+  $('#installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch(e){} deferred = null; $('#installBtn').style.display = 'none'; };
+  window.addEventListener('appinstalled', () => { $('#installBtn').style.display = 'none'; });
+  render();
+  window.__app = { setSeed: s => { seed = s; render(); }, setView: v => { document.querySelector(`nav button[data-view="${v}"]`).click(); }, setTopic: id => { cur = topics.find(t=>t.id===id); render(); } };
+})();
+</script>
+</body>
+</html>
