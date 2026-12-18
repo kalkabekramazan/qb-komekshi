@@ -1,6 +1,6 @@
 // ҚБ-Көмекші: офлайн жұмыс үшін service worker.
 // Файл өзгерген сайын VERSION санын арттырыңыз.
-const VERSION = 'qb-v2.2-1';
+const VERSION = 'qb-v2.3';
 const FILES = ['./', './index.html', './gen.js', './bank.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
